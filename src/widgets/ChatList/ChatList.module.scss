@@ -1,0 +1,143 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  header {
+    height: var(--head);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px 0 var(--pad);
+    flex: none;
+  }
+  header button {
+    color: var(--accent);
+  }
+  .mobile {
+    display: none;
+  }
+}
+.search {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 11px;
+  gap: 9px;
+  color: var(--muted);
+  padding: 0 12px;
+  margin: 0 16px 14px;
+  min-height: 42px;
+  input {
+    border: 0;
+    outline: none;
+    background: none;
+    min-width: 0;
+    flex: 1;
+    color: var(--text);
+    font-weight: 550;
+  }
+  &:focus-within {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+}
+.scroll {
+  overflow: auto;
+  flex: 1;
+  padding: 0 8px 8px;
+}
+.card {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  border-radius: var(--radius);
+  padding: 13px 10px;
+  color: var(--text);
+  font-weight: 500;
+  &:hover {
+    text-decoration: none;
+    background: var(--hover);
+  }
+  &.active {
+    background: var(--soft);
+  }
+}
+.details {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  flex: 1;
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+  strong {
+    color: var(--text);
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    font-weight: 750;
+  }
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+  time {
+    font-size: 11px;
+    flex: none;
+  }
+  b {
+    font-size: 11px;
+    line-height: 20px;
+    min-width: 20px;
+    text-align: center;
+    padding: 0 5px;
+    background: var(--brand);
+    color: white;
+    border-radius: 25px;
+  }
+}
+.blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 50px 18px;
+  text-align: center;
+}
+.skeleton {
+  height: 54px;
+  background: var(--bg);
+  margin: 14px;
+  border-radius: var(--sm);
+  animation: pulse 1.4s infinite alternate;
+}
+.heading {
+  font-size: var(--small);
+  color: var(--muted);
+  margin: 14px;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.42;
+  }
+}
+@media (max-width: 720px) {
+  .list {
+    border: none;
+    .mobile {
+      display: inline-flex;
+    }
+  }
+}
+.create {
+  width: 100%;
+  color: var(--accent);
+  background: var(--soft);
+  padding: 12px;
+  border-radius: var(--sm);
+}

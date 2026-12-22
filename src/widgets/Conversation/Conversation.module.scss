@@ -1,0 +1,102 @@
+.conversation {
+  display: grid;
+  grid-template-rows: var(--head) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  > div > p[role='alert'] {
+    padding: 6px var(--pad);
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  height: var(--head);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  .back {
+    display: none;
+  }
+}
+.center {
+  align-self: center;
+  text-align: center;
+  color: var(--muted);
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+  margin-right: auto;
+  strong,
+  span {
+    display: block;
+  }
+  strong {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+    font-weight: 800;
+  }
+  div span {
+    font-size: var(--small);
+    font-weight: 550;
+    color: var(--muted);
+  }
+  div .online {
+    color: var(--accent);
+  }
+  > span {
+    display: grid;
+  }
+}
+.panel {
+  margin: 0 0 0 auto;
+  padding: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(100%, 340px);
+  max-width: 100%;
+  color: var(--text);
+  background: var(--paper);
+  border: 0;
+  box-shadow: var(--shadow);
+  text-align: center;
+  &[open] {
+    animation: slide 0.2s ease-out;
+  }
+  &::backdrop {
+    background: #14142a26;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (max-width: 720px) {
+  .header {
+    padding: 0 6px;
+    .back {
+      display: inline-flex;
+    }
+  }
+  .person {
+    gap: 8px;
+    .cut {
+      font-size: 14px;
+    }
+  }
+  .panel .header {
+    padding-left: 18px;
+  }
+}
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--pad);
+  border-bottom: 1px solid var(--line);
+}

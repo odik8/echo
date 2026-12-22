@@ -1,0 +1,38 @@
+.group {
+  background: var(--paper);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--pad);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.members {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-height: 20dvh;
+  overflow: auto;
+  flex: none;
+  button {
+    background: var(--soft);
+    border-radius: 8px;
+    padding: 4px 8px;
+    overflow-wrap: anywhere;
+  }
+}
+.results {
+  flex: 1;
+  overflow: auto;
+  min-height: 60px;
+  button {
+    width: 100%;
+    padding: 8px 0;
+  }
+}

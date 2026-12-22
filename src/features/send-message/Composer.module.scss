@@ -1,0 +1,67 @@
+.form {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 10px var(--pad) max(16px, env(safe-area-inset-bottom));
+}
+.field,
+.context {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.field {
+  align-items: flex-end;
+  box-shadow: 0 3px 15px #26223b06;
+  textarea {
+    resize: none;
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 9px 10px;
+    line-height: 22px;
+    max-height: min(160px, 30dvh);
+    outline: none;
+  }
+  &:focus-within {
+    border-color: var(--accent);
+  }
+  button {
+    border-radius: 12px;
+    width: 42px;
+  }
+}
+.context {
+  margin-bottom: 5px;
+  color: var(--accent);
+  padding-left: 14px;
+  font-size: 13px;
+  p {
+    color: var(--muted);
+  }
+  button {
+    margin-left: auto;
+  }
+}
+.field {
+  gap: 4px;
+  textarea {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .field {
+    gap: 0;
+    button {
+      width: 34px;
+      padding-inline: 0;
+    }
+    textarea::placeholder {
+      font-size: 13px;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.search {
+  text-align: left;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  article {
+    padding: 10px;
+    background: var(--bg);
+    border-radius: var(--sm);
+    white-space: pre-wrap;
+  }
+}
